@@ -793,7 +793,6 @@ void keyboard_sleep(void)
         }
         else
         {
-            // A closed contact with pull-up drains current while asleep.
             gpio_pin_configure_dt(&encoders[e], GPIO_INPUT | GPIO_PULL_DOWN);
         }
     }
@@ -1886,7 +1885,7 @@ void matrix_scan()
             {
                 // Get keycode based on direction, negative left, positive right
                 uint16_t keycode = 0;
-                if (encoder_keys[e].direction < 0)
+                if (encoder_keys[e].direction <= -2)
                 {
                     uint8_t layer = current_layer;
                     while (layer > 0 && encoder_keys[e].left_kc[layer] == HID_KEY_TRANS)
@@ -1895,7 +1894,7 @@ void matrix_scan()
                     }
                     keycode = encoder_keys[e].left_kc[layer];
                 }
-                else
+                else if (encoder_keys[e].direction >= 2)
                 {
                     uint8_t layer = current_layer;
                     while (layer > 0 && encoder_keys[e].right_kc[layer] == HID_KEY_TRANS)
@@ -1906,9 +1905,11 @@ void matrix_scan()
                 }
                 // Reset values
                 encoder_keys[e].last_value = encoder_keys[e].direction = encoder_keys[e].debounce_count = 0;
-                // Send keycode
-                press_key(keycode, false);
-                release_key(keycode, true);
+                if (keycode)
+                {
+                    press_key(keycode, false);
+                    release_key(keycode, true);
+                }
             }
             else
             {
