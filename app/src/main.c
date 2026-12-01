@@ -787,7 +787,15 @@ void keyboard_sleep(void)
 #if ENCODERS
     for (int e = 0; e < ENCODERS * ENCODER_PINS; e++)
     {
-        gpio_pin_interrupt_configure_dt(&encoders[e], GPIO_INT_LEVEL_LOW);
+        if (nrf_gpio_pin_read(NRF_GPIO_PIN_MAP((encoders[e].port == GPIO1), encoders[e].pin)))
+        {
+            gpio_pin_interrupt_configure_dt(&encoders[e], GPIO_INT_EDGE_BOTH);
+        }
+        else
+        {
+            // A closed contact with pull-up drains current while asleep.
+            gpio_pin_configure_dt(&encoders[e], GPIO_INPUT | GPIO_PULL_DOWN);
+        }
     }
 #endif
 

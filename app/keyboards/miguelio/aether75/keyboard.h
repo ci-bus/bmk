@@ -6,7 +6,7 @@
 #define MATRIX_COLS 15
 #define MATRIX_ROWS 6
 #define LAYERS 2
-#define ENCODERS 0
+#define ENCODERS 1
 #define POWER_EXT true
 #define RGB true
 #define RGB_PORT 1
