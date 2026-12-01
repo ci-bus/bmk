@@ -33,9 +33,11 @@ const uint16_t pin_rows[MATRIX_ROWS] = {
     P1(4),
 };
 
+#if ENCODERS
 const uint16_t pin_encoders[ENCODERS * ENCODER_PINS] = {
     ENCODER_0,
     P0(2),
 };
+#endif
 
 const uint16_t pin_power_ext = P1(9);
